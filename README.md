@@ -37,7 +37,9 @@ De hoofdpagina zonder `voor` toont automatisch een aanklikbaar overzicht van all
 De portretkaders hebben een staande verhouding van 9:16, passend bij toekomstige
 portretvideo's (bijvoorbeeld 720x1280). De huidige foto's vullen het kader met
 een gecentreerde uitsnede; de originele bestanden blijven ongewijzigd.
-Op kleine schermen staan twee portretten naast elkaar.
+Op kleine schermen staan twee portretten naast elkaar. Op tablets toont het
+gastenoverzicht in portretstand vier portretten per rij en in landscape zes.
+Met twaalf gasten zijn dat respectievelijk drie of twee rijen.
 
 ## Bewegende portretten
 

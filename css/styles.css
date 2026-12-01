@@ -205,6 +205,53 @@ body[data-page="home"] .card {
     }
 }
 
+@media (min-width: 601px) and (max-width: 1100px) {
+    body[data-page="home"] .page-shell {
+        gap: 0.5rem;
+        padding: 0.75rem 1rem;
+    }
+
+    body[data-page="home"] .card {
+        width: min(100%, 70rem);
+        padding: 1rem;
+    }
+
+    body[data-page="home"] .eyebrow {
+        margin-bottom: 0.25rem;
+    }
+
+    body[data-page="home"] h1 {
+        font-size: clamp(2rem, 5vw, 2.7rem);
+    }
+
+    body[data-page="home"] .guest-list {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 0.5rem;
+        margin-top: 0.75rem;
+    }
+
+    body[data-page="home"] .guest-list a {
+        padding: 0.35rem;
+    }
+}
+
+@media (min-width: 601px) and (max-width: 1100px) and (orientation: landscape) {
+    body[data-page="home"] .guest-list {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 601px) and (max-width: 1100px) and (orientation: portrait) {
+    body[data-page="home"] .card {
+        padding: 0.75rem;
+    }
+
+    body[data-page="home"] .guest-list img,
+    body[data-page="home"] .guest-list .guest-portrait {
+        aspect-ratio: 2 / 3;
+    }
+}
+
 footer {
     color: #b8c2dc;
     font-size: 0.9rem;
