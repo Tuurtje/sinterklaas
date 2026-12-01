@@ -151,7 +151,7 @@ body[data-page="home"] .card {
 .guest-list img {
     display: block;
     width: 100%;
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 9 / 16;
     margin-bottom: 0.45rem;
     border-radius: 0.2rem;
     object-fit: cover;
@@ -159,6 +159,33 @@ body[data-page="home"] .card {
 
 .guest-list span {
     display: block;
+}
+
+.guest-portrait {
+    position: relative;
+    aspect-ratio: 9 / 16;
+    margin-bottom: 0.45rem;
+    overflow: hidden;
+    border-radius: 0.2rem;
+}
+
+.guest-portrait img,
+.guest-portrait video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    object-fit: cover;
+}
+
+.guest-portrait video {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.guest-portrait.is-playing video {
+    opacity: 1;
 }
 
 .guest-list a:hover,
@@ -170,6 +197,12 @@ body[data-page="home"] .card {
 .guest-list a:focus-visible {
     outline: 3px solid #8b1e1e;
     outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+    .guest-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 }
 
 footer {

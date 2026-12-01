@@ -1,0 +1,50 @@
+{
+  "hoodpiet-jose": {
+    "video": "images/hoodpiet-jose.optimized.mp4",
+    "poster": "images/hoodpiet-jose.webp"
+  },
+  "piet-arthur": {
+    "video": "images/piet-arthur.optimized.mp4",
+    "poster": "images/piet-arthur.webp"
+  },
+  "piet-bob": {
+    "video": "images/piet-bob.optimized.mp4",
+    "poster": "images/piet-bob.webp"
+  },
+  "piet-brigit": {
+    "video": "images/piet-brigit.optimized.mp4",
+    "poster": "images/piet-brigit.webp"
+  },
+  "piet-eva": {
+    "video": "images/piet-eva.optimized.mp4",
+    "poster": "images/piet-eva.webp"
+  },
+  "piet-joep": {
+    "video": "images/piet-joep.optimized.mp4",
+    "poster": "images/piet-joep.webp"
+  },
+  "piet-monique": {
+    "video": "images/piet-monique.optimized.mp4",
+    "poster": "images/piet-monique.webp"
+  },
+  "piet-ramon": {
+    "video": "images/piet-ramon.optimized.mp4",
+    "poster": "images/piet-ramon.webp"
+  },
+  "piet-sonja": {
+    "video": "images/piet-sonja.optimized.mp4",
+    "poster": "images/piet-sonja.webp"
+  },
+  "piet-sophie": {
+    "video": "images/piet-sophie.optimized.mp4",
+    "poster": "images/piet-sophie.webp"
+  },
+  "piet-tim": {
+    "video": "images/piet-tim.optimized.mp4",
+    "poster": "images/piet-tim.webp"
+  },
+  "sint-ton": {
+    "video": "images/sint-ton.optimized.mp4",
+    "poster": "images/sint-ton.webp"
+  }
+}

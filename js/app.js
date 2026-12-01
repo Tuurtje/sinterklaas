@@ -26,6 +26,123 @@ function showStatus(text) {
     statusElement.textContent = text;
 }
 
+function startPortraitAnimations(videos) {
+    const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const failedVideos = new Set();
+    let remainingVideos = [];
+    let previousVideo = null;
+    let activeVideo = null;
+
+    function reset() {
+        if (!activeVideo) return;
+        const video = activeVideo;
+        activeVideo = null;
+        video.parentElement.classList.remove('is-playing');
+        video.pause();
+        video.currentTime = 0;
+    }
+
+    function play(video) {
+        video.play().catch((error) => {
+            if (activeVideo === video && !document.hidden && !motionPreference.matches) {
+                fail(video, error);
+            }
+        });
+    }
+
+    function playNext() {
+        if (activeVideo || document.hidden || motionPreference.matches) return;
+        remainingVideos = remainingVideos.filter((video) => !failedVideos.has(video));
+        if (!remainingVideos.length) {
+            remainingVideos = videos.filter((video) => !failedVideos.has(video));
+            for (let index = remainingVideos.length - 1; index > 0; index--) {
+                const other = Math.floor(Math.random() * (index + 1));
+                [remainingVideos[index], remainingVideos[other]] = [remainingVideos[other], remainingVideos[index]];
+            }
+            if (remainingVideos.length > 1 && remainingVideos[0] === previousVideo) {
+                const other = 1 + Math.floor(Math.random() * (remainingVideos.length - 1));
+                [remainingVideos[0], remainingVideos[other]] = [remainingVideos[other], remainingVideos[0]];
+            }
+        }
+        const video = remainingVideos.shift();
+        if (!video) return;
+        activeVideo = video;
+        previousVideo = video;
+        play(video);
+    }
+
+    function playOnHover(video) {
+        if (
+            activeVideo === video
+            || failedVideos.has(video)
+            || document.hidden
+            || motionPreference.matches
+        ) return;
+
+        const queuedIndex = remainingVideos.indexOf(video);
+        if (queuedIndex === -1) return;
+
+        if (activeVideo) {
+            const interruptedVideo = activeVideo;
+            interruptedVideo.pause();
+            interruptedVideo.currentTime = 0;
+            interruptedVideo.parentElement.classList.remove('is-playing');
+            activeVideo = null;
+            remainingVideos.unshift(interruptedVideo);
+        }
+
+        remainingVideos.splice(remainingVideos.indexOf(video), 1);
+        activeVideo = video;
+        previousVideo = video;
+        play(video);
+    }
+
+    function fail(video, error) {
+        if (failedVideos.has(video)) return;
+        failedVideos.add(video);
+        console.error('Portretvideo kon niet worden afgespeeld:', video.src, error);
+        showStatus('Een portretvideo kon niet worden afgespeeld. De foto blijft zichtbaar.');
+        if (activeVideo === video) {
+            reset();
+            playNext();
+        }
+    }
+
+    for (const video of videos) {
+        video.parentElement.addEventListener('pointerenter', (event) => {
+            if (event.pointerType === 'mouse') playOnHover(video);
+        });
+        video.addEventListener('playing', () => {
+            if (activeVideo === video && !document.hidden && !motionPreference.matches) {
+                video.parentElement.classList.add('is-playing');
+            }
+        });
+        video.addEventListener('ended', () => {
+            if (activeVideo !== video) return;
+            reset();
+            playNext();
+        });
+        video.addEventListener('error', () => fail(video, video.error));
+    }
+
+    function updatePlayback() {
+        if (document.hidden || motionPreference.matches) {
+            if (activeVideo) {
+                activeVideo.pause();
+                activeVideo.parentElement.classList.remove('is-playing');
+            }
+        } else if (activeVideo) {
+            play(activeVideo);
+        } else {
+            playNext();
+        }
+    }
+
+    document.addEventListener('visibilitychange', updatePlayback);
+    motionPreference.addEventListener('change', updatePlayback);
+    playNext();
+}
+
 function spotifyEmbedUrl(shareUrl) {
     try {
         const url = new URL(shareUrl);
@@ -99,6 +216,16 @@ async function loadPersonalPage() {
                 ...guestOrder.map((id) => guests.find((guest) => guest.id === id)).filter(Boolean),
                 ...guests.filter((guest) => !guestOrder.includes(guest.id))
             ];
+            let animations = {};
+            try {
+                const animationsResponse = await fetch('images/animations.json', { cache: 'no-store' });
+                if (!animationsResponse.ok) throw new Error('Portretanimaties niet beschikbaar');
+                animations = await animationsResponse.json();
+            } catch (error) {
+                console.error('Portretanimaties konden niet worden geladen:', error);
+                showStatus('De portretanimaties konden niet worden geladen. De foto\'s blijven zichtbaar.');
+            }
+            const videos = [];
 
             for (const guest of orderedGuests) {
                 const listItem = document.createElement('li');
@@ -111,7 +238,25 @@ async function loadPersonalPage() {
                     portrait.alt = '';
                     portrait.loading = 'lazy';
                     portrait.decoding = 'async';
-                    link.append(portrait);
+                    const portraitKey = guestPortraits[guest.id].split('/').pop().replace(/\.[^.]+$/, '');
+                    const animation = animations[portraitKey] || animations[guest.id];
+                    if (animation) {
+                        const frame = document.createElement('div');
+                        frame.className = 'guest-portrait';
+                        portrait.src = animation.poster;
+                        const video = document.createElement('video');
+                        video.src = animation.video;
+                        video.poster = animation.poster;
+                        video.muted = true;
+                        video.playsInline = true;
+                        video.preload = 'auto';
+                        video.setAttribute('aria-hidden', 'true');
+                        frame.append(portrait, video);
+                        link.append(frame);
+                        videos.push(video);
+                    } else {
+                        link.append(portrait);
+                    }
                 }
 
                 const name = document.createElement('span');
@@ -121,6 +266,7 @@ async function loadPersonalPage() {
                 guestList.append(listItem);
             }
             guestNavigation.hidden = false;
+            startPortraitAnimations(videos);
             return;
         }
 
