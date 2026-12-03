@@ -258,7 +258,7 @@ body[data-page="home"][data-overview="samen"] .card {
 
 body[data-page="home"][data-overview="samen"] .guest-list {
     grid-template-columns: minmax(0, 1fr);
-    width: min(100%, 12rem);
+    width: min(100%, 24rem);
     margin-inline: auto;
 }
 
