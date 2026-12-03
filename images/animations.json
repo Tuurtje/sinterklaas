@@ -48,7 +48,7 @@
     "poster": "images/sint-ton.webp"
   },
   "samen": {
-    "video": "images/samen.mp4",
-    "poster": "images/samen.jpg"
+    "video": "images/samen.optimized.mp4",
+    "poster": "images/samen.webp"
   }
 }
