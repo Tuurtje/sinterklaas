@@ -19,7 +19,8 @@ const guestPortraits = {
     bob: 'images/piet-bob.jpg',
     joep: 'images/piet-joep.jpg',
     eva: 'images/piet-eva.jpg',
-    sophie: 'images/piet-sophie.jpg'
+    sophie: 'images/piet-sophie.jpg',
+    samen: 'images/samen.jpg'
 };
 
 function showStatus(text) {
@@ -109,6 +110,7 @@ function startPortraitAnimations(videos) {
     }
 
     for (const video of videos) {
+        video.loop = videos.length === 1;
         video.parentElement.addEventListener('pointerenter', (event) => {
             if (event.pointerType === 'mouse') playOnHover(video);
         });
@@ -192,11 +194,12 @@ function applyGuestTheme(theme = {}) {
 
 async function loadPersonalPage() {
     const guestId = new URLSearchParams(window.location.search).get('voor');
+    const togetherOverview = document.body.dataset.overview === 'samen';
 
     if (!guestId) {
         document.body.dataset.page = 'home';
         homeEyebrow.hidden = false;
-        titleElement.textContent = 'Kies je naam';
+        titleElement.textContent = togetherOverview ? 'Een verrassing voor jullie' : 'Kies je naam';
     }
 
     try {
@@ -206,8 +209,10 @@ async function loadPersonalPage() {
         const guests = await response.json();
 
         if (!guestId) {
-            document.title = 'Kies je naam | Pakjesavond';
-            const visibleGuests = guests.filter((guest) => guest.showOnHome !== false);
+            document.title = `${titleElement.textContent} | Pakjesavond`;
+            const visibleGuests = guests.filter((guest) =>
+                togetherOverview ? guest.id === 'samen' : guest.showOnHome !== false
+            );
             if (visibleGuests.length === 0) {
                 showStatus('Er zijn nog geen gasten toegevoegd.');
                 return;
@@ -231,7 +236,7 @@ async function loadPersonalPage() {
             for (const guest of orderedGuests) {
                 const listItem = document.createElement('li');
                 const link = document.createElement('a');
-                link.href = `?voor=${encodeURIComponent(guest.id)}`;
+                link.href = `${togetherOverview ? './' : ''}?voor=${encodeURIComponent(guest.id)}`;
 
                 if (guestPortraits[guest.id]) {
                     const portrait = document.createElement('img');

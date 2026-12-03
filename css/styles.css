@@ -252,6 +252,21 @@ body[data-page="home"] .card {
     }
 }
 
+body[data-page="home"][data-overview="samen"] .card {
+    width: min(100%, 30rem);
+}
+
+body[data-page="home"][data-overview="samen"] .guest-list {
+    grid-template-columns: minmax(0, 1fr);
+    width: min(100%, 12rem);
+    margin-inline: auto;
+}
+
+body[data-page="home"][data-overview="samen"] .guest-list img,
+body[data-page="home"][data-overview="samen"] .guest-portrait {
+    aspect-ratio: 3 / 4;
+}
+
 footer {
     color: #b8c2dc;
     font-size: 0.9rem;

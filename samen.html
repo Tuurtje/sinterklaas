@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#183b35">
+    <meta name="description" content="Een persoonlijke verrassing voor pakjesavond.">
+    <title>Een verrassing voor jullie | Pakjesavond</title>
+    <link rel="icon" href="favicon.png" type="image/png">
+    <link rel="stylesheet" href="css/styles.css?v=16">
+</head>
+<body data-page="home" data-overview="samen">
+    <main class="page-shell">
+        <article class="card" aria-labelledby="page-title">
+            <p id="home-eyebrow" class="eyebrow" hidden>Sinterklaas met de familie van Bruggen</p>
+            <h1 id="page-title"></h1>
+            <p id="message" class="message" aria-live="polite" hidden></p>
+
+            <nav id="guest-navigation" aria-label="Persoonlijke pagina's" hidden>
+                <ul id="guest-list" class="guest-list"></ul>
+            </nav>
+
+            <section id="music-section" class="music-section" aria-labelledby="music-title" hidden>
+                <h2 id="music-title">Jouw Sinterklaasnummer</h2>
+                <div id="spotify-player" class="player"></div>
+                <p class="gift-message"><span aria-hidden="true">🎁</span> Veel plezier met je cadeau!</p>
+            </section>
+
+            <p id="status" class="status" role="status"></p>
+        </article>
+    </main>
+    <script src="js/app.js?v=14" defer></script>
+</body>
+</html>

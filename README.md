@@ -34,6 +34,8 @@ QR-links zien er zo uit:
 
 De links werken pas publiek nadat de website is gehost. Maak voor elke gast een QR-code met de bijbehorende URL.
 De hoofdpagina zonder `voor` toont automatisch een aanklikbaar overzicht van de gasten uit `data/gasten.json`. Zet `"showOnHome": false` bij een gast om deze uit het overzicht te houden; de pagina blijft bereikbaar via de rechtstreekse link en is niet privé.
+Het aparte overzicht `samen.html` toont alleen Ton en José en linkt naar hun gezamenlijke pagina.
+Het gezamenlijke portret gebruikt `images/samen.mp4` en `images/samen.jpg` als startbeeld.
 De portretkaders hebben een staande verhouding van 9:16, passend bij toekomstige
 portretvideo's (bijvoorbeeld 720x1280). De huidige foto's vullen het kader met
 een gecentreerde uitsnede; de originele bestanden blijven ongewijzigd.
