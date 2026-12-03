@@ -408,7 +408,7 @@ body[data-guest] {
 }
 
 body[data-guest] .page-shell {
-    width: min(100% - 2rem, 52rem);
+    width: min(92%, 46rem);
     min-height: 100vh;
     min-height: 100svh;
     margin-inline: auto;
@@ -492,7 +492,7 @@ body[data-guest] .status {
 
 @media (max-width: 600px) {
     body[data-guest] .page-shell {
-        width: min(100% - 1rem, 52rem);
+        width: min(92%, 46rem);
         padding-block: 1rem;
     }
 
