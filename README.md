@@ -4,7 +4,7 @@ Een statische website met een persoonlijke boodschap en optionele Spotify-embed 
 
 ## Gastgegevens aanpassen
 
-Open `data/gasten.json`. Elk gastrecord heeft dezelfde velden: `id`, `name`, `spotifyUrl` en `theme`. Alleen de persoonlijke waarden en het thema of achtergrondpad verschillen. De portretfoto's en de volgorde op de hoofdpagina staan in `js/app.js`. Het gedeelde rijm staat apart in `data/rijmtekst.txt`:
+Open `data/gasten.json`. Elk gastrecord heeft de velden `id`, `name`, `spotifyUrl` en `theme`. De portretfoto's en de volgorde op de hoofdpagina staan in `js/app.js`. Het gedeelde rijm staat apart in `data/rijmtekst.txt`:
 
 ```json
 {
@@ -33,7 +33,7 @@ QR-links zien er zo uit:
 - `https://jouw-site.example/?voor=jose`
 
 De links werken pas publiek nadat de website is gehost. Maak voor elke gast een QR-code met de bijbehorende URL.
-De hoofdpagina zonder `voor` toont automatisch een aanklikbaar overzicht van alle gasten uit `data/gasten.json`.
+De hoofdpagina zonder `voor` toont automatisch een aanklikbaar overzicht van de gasten uit `data/gasten.json`. Zet `"showOnHome": false` bij een gast om deze uit het overzicht te houden; de pagina blijft bereikbaar via de rechtstreekse link en is niet privé.
 De portretkaders hebben een staande verhouding van 9:16, passend bij toekomstige
 portretvideo's (bijvoorbeeld 720x1280). De huidige foto's vullen het kader met
 een gecentreerde uitsnede; de originele bestanden blijven ongewijzigd.

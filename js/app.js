@@ -207,14 +207,15 @@ async function loadPersonalPage() {
 
         if (!guestId) {
             document.title = 'Kies je naam | Pakjesavond';
-            if (guests.length === 0) {
+            const visibleGuests = guests.filter((guest) => guest.showOnHome !== false);
+            if (visibleGuests.length === 0) {
                 showStatus('Er zijn nog geen gasten toegevoegd.');
                 return;
             }
 
             const orderedGuests = [
-                ...guestOrder.map((id) => guests.find((guest) => guest.id === id)).filter(Boolean),
-                ...guests.filter((guest) => !guestOrder.includes(guest.id))
+                ...guestOrder.map((id) => visibleGuests.find((guest) => guest.id === id)).filter(Boolean),
+                ...visibleGuests.filter((guest) => !guestOrder.includes(guest.id))
             ];
             let animations = {};
             try {
